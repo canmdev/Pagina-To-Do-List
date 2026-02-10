@@ -1,6 +1,6 @@
 * {
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
@@ -9,38 +9,153 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f4f4f4;
+  background: linear-gradient(135deg, #667eea, #764ba2);
 }
 
 .todo-container {
-  background: white;
-  padding: 20px;
+  background: #ffffff;
+  padding: 24px;
   width: 100%;
-  max-width: 400px;
-  border-radius: 8px;
+  max-width: 420px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
 h1 {
   text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
 }
 
-form {
+.todo-form {
   display: flex;
-  gap: 8px;
+  gap: 10px;
 }
 
-input {
+.todo-form input {
   flex: 1;
-  padding: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 0.95rem;
 }
 
-button {
-  padding: 8px 12px;
+.todo-form input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.todo-form button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #667eea;
+  color: white;
+  font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.todo-form button:hover {
+  background: #5a67d8;
 }
 
 ul {
   list-style: none;
   padding: 0;
-  margin-top: 16px;
+  margin-top: 20px;
+}
+
+ul li {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background: #f5f6fa;
+  font-size: 0.95rem;
+}
+
+/* ITEM DE TAREA */
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background: #f5f6fa;
+  cursor: default;
+  transition: background 0.2s ease;
+}
+
+.todo-item:hover {
+  background: #e9ebf5;
+}
+
+/* TEXTO */
+.todo-text {
+  flex: 1;
+}
+
+/* ESTADO COMPLETADO */
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* BOTÓN ELIMINAR */
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #e53e3e;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-left: 10px;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.delete-btn:hover {
+  opacity: 1;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.filters button {
+  flex: 1;
+  padding: 6px 0;
+  border: none;
+  border-radius: 6px;
+  background: #edf2f7;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.filters button.active {
+  background: #667eea;
+  color: white;
+  font-weight: 600;
+}
+
+.todo-checkbox {
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: transparent;
+  border: none;
+  color: #4a5568;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-left: 6px;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.edit-btn:hover {
+  opacity: 1;
 }
